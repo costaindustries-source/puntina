@@ -1,0 +1,7 @@
+{
+  "uuid": "puntina-prototype@costaindustries-source.github.io",
+  "name": "Puntina (prototype)",
+  "description": "Keeps Puntina notes above other windows and restores their position.",
+  "shell-version": ["50"],
+  "url": "https://github.com/costaindustries-source/puntina"
+}
