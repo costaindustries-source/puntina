@@ -1,0 +1,46 @@
+Package: puntina-archive-keyring
+Architecture: all
+Version: 0.1.2
+Multi-Arch: foreign
+Priority: optional
+Section: gnome
+Source: puntina
+Maintainer: costaindustries-source <242389435+costaindustries-source@users.noreply.github.com>
+Installed-Size: 11
+Filename: pool/main/puntina-archive-keyring_0.1.2_all.deb
+Size: 2360
+MD5sum: 20fe9ba8fee120741c4eb9c9bab65e98
+SHA1: 0efec20fb8bac0806a7f1b318e4a5a99dcf2b6c0
+SHA256: 713bfec78649cb3d6f51b891f56eaacad922007e4c42783ef4d74b6a6fa4224c
+SHA512: f2bac0f64c4edd51bc15263d02cacdc97063b8f7ecdcaa96467ee8009df2002df304f6e55376ad873bef5806e273edc38467d64a95790a78863abe87b019d34e
+Homepage: https://github.com/costaindustries-source/puntina
+Description: key that signs the APT archive of Puntina
+ APT uses this key to check that updates of Puntina are genuine. Having it in a
+ package means that it can be renewed with an ordinary update.
+
+Package: puntina
+Architecture: amd64
+Version: 0.1.2
+Priority: optional
+Section: gnome
+Maintainer: costaindustries-source <242389435+costaindustries-source@users.noreply.github.com>
+Installed-Size: 982
+Depends: libgtk-4-1 (>= 4.20), dconf-gsettings-backend | gsettings-backend, libadwaita-1-0 (>= 1.8), libc6 (>= 2.34), libgcc-s1 (>= 4.2), libglib2.0-0t64 (>= 2.54.0), libsqlite3-0 (>= 3.44.0)
+Recommends: gnome-shell (<< 51~), gnome-shell (>= 50~), puntina-archive-keyring
+Filename: pool/main/puntina_0.1.2_amd64.deb
+Size: 354026
+MD5sum: ce41a8a87063d5c48888052d5adda616
+SHA1: 783f51a80c50ff8eae2c1c53cc4929c065fade4a
+SHA256: f600ccbd8033d886ee051854cc42192ca4864cdc02bda218ed2413b80e350ac5
+SHA512: 1601403ebb30536fd65085f2cb2f6f38538fc421f5586df20af273c1360647121df82b4553f4ac9b9e0bea8baa7bfc714139658fa5ffe48c2344ea310f19e293
+Homepage: https://github.com/costaindustries-source/puntina
+Description: sticky notes that stay on the screen, for GNOME
+ Puntina keeps notes above the other windows, on every workspace, and puts them
+ back where you left them: after a restart, and on the right monitor.
+ .
+ A global shortcut creates a note from any application, and the search of GNOME
+ finds them. Notes are stored only on this computer.
+ .
+ The GNOME Shell extension that keeps notes in place is included. Without it, or
+ with a version of GNOME that it does not support, notes are ordinary windows.
+

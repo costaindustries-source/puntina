@@ -1,0 +1,30 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Acquire-By-Hash: yes
+Architectures: amd64
+Codename: stable
+Components: main
+Date: Sun, 27 Dec 2026 19:59:19 +0000
+Label: Puntina
+Origin: Puntina
+Suite: stable
+MD5Sum:
+ a8f2b37df9b53fa028c4071058506263             2275 main/binary-amd64/Packages
+ 1765022b29ad214d7657c49cd06814a0             1280 main/binary-amd64/Packages.xz
+SHA1:
+ 842917c801742362041bceada0a21dcd989dc603             2275 main/binary-amd64/Packages
+ 0f02c251fe44273da92aae6c0ee342feaebbe77f             1280 main/binary-amd64/Packages.xz
+SHA256:
+ 987a55746add518dab83d80a3e5a90f1cbe14bce72001fa781967bd176f1e8fa             2275 main/binary-amd64/Packages
+ 994ef9333447b319603bbf3ec97c7e2e526e47a5478701df67927a818e72d8f6             1280 main/binary-amd64/Packages.xz
+SHA512:
+ 47576ee6d116dd04763ced21f1f70af5872d503eef0f26e5f2308856a0267275fbae8b918f655265dd665a0990f000bb95750b8646b2421a56551c8ea66289f4             2275 main/binary-amd64/Packages
+ 818cc9f1f63b352e40e4592a7858052197a229ea6d7d6e21a7c5dd181634356f333113766287109572c9cf7e1b17211f2a953dd62c827e59b5cc88f140de77a1             1280 main/binary-amd64/Packages.xz
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQRBjqH4ghLwAOe2bec3hk+EY7QuTgUCazFuFwAKCRA3hk+EY7Qu
+Tmb2AQCDbDVpTQ70oy6Tm2oawT85J/Jzoa/GzLGLTcEIhIYpWAEAq4po+WlnERL8
+RXBmGhw81zg0XYkGNkSz4WDE7wCNOAg=
+=f9Au
+-----END PGP SIGNATURE-----
