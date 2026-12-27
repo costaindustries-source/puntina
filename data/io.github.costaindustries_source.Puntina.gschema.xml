@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="io.github.costaindustries_source.Puntina" path="/io/github/costaindustries_source/Puntina/">
+    <key name="default-color" type="s">
+      <choices>
+        <choice value="yellow"/>
+        <choice value="green"/>
+        <choice value="blue"/>
+        <choice value="pink"/>
+        <choice value="purple"/>
+        <choice value="gray"/>
+      </choices>
+      <default>'yellow'</default>
+      <summary>Color of new notes</summary>
+    </key>
+    <key name="pin-new-notes" type="b">
+      <default>true</default>
+      <summary>Whether new notes stay above other windows</summary>
+    </key>
+    <key name="new-note-shortcut" type="as">
+      <default><![CDATA[['<Super><Alt>n']]]></default>
+      <summary>Global shortcut to create a note</summary>
+      <description>The GNOME Shell extension listens for it. Empty means none.</description>
+    </key>
+    <key name="start-at-login" type="b">
+      <default>true</default>
+      <summary>Whether the notes left on screen come back at login</summary>
+    </key>
+    <key name="trash-days" type="i">
+      <range min="0" max="365"/>
+      <default>30</default>
+      <summary>Days before a note in the trash is deleted forever</summary>
+      <description>Zero keeps notes in the trash until the user empties it.</description>
+    </key>
+  </schema>
+</schemalist>

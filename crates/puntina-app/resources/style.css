@@ -1,0 +1,82 @@
+/* Colors of the notes. Text keeps a contrast of at least 7:1 on all of them.
+   The dots in the list are too small for the dark colors, so they stay light. */
+.yellow { --note-color: #fdf0a6; --dot-color: #fdf0a6; }
+.green  { --note-color: #cdeec6; --dot-color: #cdeec6; }
+.blue   { --note-color: #cde3fa; --dot-color: #cde3fa; }
+.pink   { --note-color: #fad3e1; --dot-color: #fad3e1; }
+.purple { --note-color: #e3d7f7; --dot-color: #e3d7f7; }
+.gray   { --note-color: #e6e6e8; --dot-color: #e6e6e8; }
+
+window.note {
+  --window-bg-color: var(--note-color);
+  --window-fg-color: #2b2833;
+}
+
+window.note textview,
+window.note textview > text {
+  background: none;
+  color: inherit;
+}
+
+/* At rest a note shows only its text. */
+window.note .controls {
+  padding: 4px;
+  transition: opacity 150ms ease-out;
+}
+
+window.note:backdrop .note-page:not(:hover) .controls {
+  opacity: 0;
+}
+
+/* Not the buttons in the popovers, which are inside these. */
+window.note .controls > button,
+window.note .controls > menubutton > button {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+}
+
+button.color {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 9999px;
+  background: var(--note-color);
+  color: #2b2833;
+  box-shadow: inset 0 0 0 1px var(--border-color);
+}
+
+/* The check mark, not only the color, tells which one is selected. */
+button.color image { opacity: 0; }
+button.color:checked image { opacity: 1; }
+
+.dot {
+  min-width: 14px;
+  min-height: 14px;
+  border-radius: 9999px;
+  background: var(--dot-color);
+  box-shadow: inset 0 0 0 1px var(--border-color);
+}
+
+.notes > row .row-button {
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+
+.notes > row:hover .row-button,
+.notes > row:focus-within .row-button,
+.trashed > row .row-button {
+  opacity: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  .yellow { --note-color: #51461a; }
+  .green  { --note-color: #25482d; }
+  .blue   { --note-color: #213f5e; }
+  .pink   { --note-color: #5a2c3f; }
+  .purple { --note-color: #423361; }
+  .gray   { --note-color: #3b3b3f; }
+
+  window.note { --window-fg-color: #f6f5f4; }
+  button.color { color: #f6f5f4; }
+}

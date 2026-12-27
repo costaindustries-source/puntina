@@ -1,0 +1,20 @@
+puntina (0.1.2) stable; urgency=medium
+
+  * When the GNOME extension is off, the pin of a note says so and can turn
+    the extension on.
+
+ -- costaindustries-source <242389435+costaindustries-source@users.noreply.github.com>  Sun, 27 Dec 2026 20:42:02 +0100
+
+puntina (0.1.1) stable; urgency=medium
+
+  * Let the security profile reach the settings of the desktop, the icons of
+    snaps and the fonts installed with mise.
+  * Answer the accessibility bus when it checks that the application is running.
+
+ -- costaindustries-source <242389435+costaindustries-source@users.noreply.github.com>  Sun, 27 Dec 2026 19:05:30 +0100
+
+puntina (0.1.0) stable; urgency=medium
+
+  * First release.
+
+ -- costaindustries-source <242389435+costaindustries-source@users.noreply.github.com>  Sun, 27 Dec 2026 18:08:34 +0100

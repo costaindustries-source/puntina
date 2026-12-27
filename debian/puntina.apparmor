@@ -1,0 +1,153 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# What Puntina is allowed to do: draw its windows, keep its notes and talk to GNOME.
+# It has no network access, cannot start other programs and cannot read other files
+# in the home folder.
+#
+# Put changes for one computer in /etc/apparmor.d/local/puntina.
+
+abi <abi/5.0>,
+
+include <tunables/global>
+
+profile puntina /usr/bin/puntina {
+  include <abstractions/base>
+  include <abstractions/dbus-accessibility-strict>
+  include <abstractions/dbus-session-strict>
+  include <abstractions/dconf>
+  include <abstractions/fonts>
+  include <abstractions/freedesktop.org>
+  include <abstractions/gtk>
+  include <abstractions/ibus>
+  include <abstractions/mesa>
+  include <abstractions/vulkan>
+  include <abstractions/wayland>
+
+  # Nothing can give these back, not even a rule added later.
+  audit deny network inet,
+  audit deny network inet6,
+
+  /usr/bin/puntina mr,
+  /etc/xdg/{,*/}gtk-4.0/settings.ini r,
+
+  # Keyboard layouts: without them GTK does not open any window. The rest is for
+  # characters typed with more than one key.
+  /etc/xkb/{,**} r,
+  /usr/share/X11/xkb/{,**} r,
+  /usr/share/xkeyboard-config-[0-9]*/{,**} r,
+  owner @{HOME}/.config/xkb/{,**} r,
+  /usr/share/X11/locale/{,**} r,
+  owner @{HOME}/.XCompose r,
+  owner @{HOME}/.config/gtk-4.0/Compose r,
+
+  # Icons of the applications installed as snaps, and fonts installed with mise.
+  /var/lib/snapd/desktop/icons/{,**} r,
+  owner @{HOME}/.local/share/mise/installs/*font*/{,**} r,
+
+  # Other programs may close it. The base rules only let those without a profile do it,
+  # but in Ubuntu many, terminals included, have one that just gives them a name.
+  signal receive set=(hup,int,kill,quit,term),
+
+  # The notes.
+  owner @{HOME}/.local/share/puntina/{,**} rwk,
+
+  # The name on the bus, which also makes sure that only one Puntina runs.
+  dbus bind
+       bus=session
+       name=io.github.costaindustries_source.Puntina,
+  dbus send
+       bus=session
+       path=/org/freedesktop/DBus
+       interface=org.freedesktop.DBus
+       member={RequestName,ReleaseName,ListActivatableNames}
+       peer=(name=org.freedesktop.DBus),
+
+  # What it offers: actions, notes to the extension, results to the search.
+  dbus (send, receive)
+       bus=session
+       path=/io/github/costaindustries_source/Puntina{,/**},
+
+  # The state of the extension, and the button that turns it on.
+  dbus send
+       bus=session
+       path=/org/gnome/Shell
+       interface={org.gnome.Shell.Extensions,org.freedesktop.DBus.Properties}
+       peer=(name=org.gnome.Shell),
+  dbus receive
+       bus=session
+       path=/org/gnome/Shell
+       interface={org.gnome.Shell.Extensions,org.freedesktop.DBus.Properties},
+
+  # Preferences, both of Puntina and of the desktop.
+  dbus send
+       bus=session
+       path=/ca/desrt/dconf/Writer/user
+       interface=ca.desrt.dconf.Writer
+       member={Init,Change}
+       peer=(name=ca.desrt.dconf),
+  dbus receive
+       bus=session
+       path=/ca/desrt/dconf/Writer/user
+       interface=ca.desrt.dconf.Writer
+       member={Notify,WritabilityNotify},
+  # The desktop services below are often called by the number that the bus gave them, not
+  # by name, so a rule with their name would not match.
+  dbus send
+       bus=session
+       path=/org/freedesktop/portal/desktop
+       interface={org.freedesktop.portal.Settings,org.freedesktop.DBus.Properties},
+  # Says which application this is, and asks to be told when the session is about to end.
+  dbus send
+       bus=session
+       path=/org/freedesktop/portal/desktop
+       interface=org.freedesktop.host.portal.Registry
+       member=Register,
+  dbus send
+       bus=session
+       path=/org/freedesktop/portal/desktop
+       interface=org.freedesktop.portal.Inhibit
+       member={CreateMonitor,QueryEndResponse},
+  dbus send
+       bus=session
+       path=/org/freedesktop/portal/desktop/session/**
+       interface=org.freedesktop.portal.Session
+       member=Close,
+  # The links in the About window, opened by GNOME in the browser.
+  dbus send
+       bus=session
+       path=/org/freedesktop/portal/desktop
+       interface=org.freedesktop.portal.OpenURI,
+  dbus receive
+       bus=session
+       path=/org/freedesktop/portal/desktop{,/request/**,/session/**}
+       interface={org.freedesktop.portal.{Settings,Inhibit,Request,Session},org.freedesktop.DBus.Properties},
+  # GTK asks which kinds of remote folders exist, even if Puntina opens none.
+  dbus send
+       bus=session
+       path=/org/gtk/vfs/mounttracker
+       interface=org.gtk.vfs.MountTracker
+       member=ListMountableInfo,
+
+  # Screen readers and other assistive technologies.
+  dbus send
+       bus=session
+       path=/org/a11y/bus
+       interface={org.a11y.Bus,org.freedesktop.DBus.Properties}
+       peer=(name=org.a11y.Bus),
+  dbus receive
+       bus=session
+       path=/org/a11y/bus
+       interface=org.freedesktop.DBus.Properties,
+  dbus receive
+       bus=accessibility
+       path=/
+       interface=org.freedesktop.DBus.Peer
+       member=Ping,
+  dbus (send, receive)
+       bus=accessibility
+       path=/org/a11y/atspi/**,
+  dbus (send, receive)
+       bus=accessibility
+       path=/io/github/costaindustries_source/Puntina/**,
+
+  include if exists <local/puntina>
+}

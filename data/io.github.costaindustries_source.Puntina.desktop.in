@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Puntina
+GenericName=Sticky Notes
+Comment=Keep notes on your screen
+Exec=puntina
+Icon=io.github.costaindustries_source.Puntina
+Terminal=false
+Categories=GNOME;GTK;Utility;
+Keywords=note;notes;sticky;memo;reminder;
+StartupNotify=true
+DBusActivatable=true
+Actions=new-note;
+
+[Desktop Action new-note]
+Name=New Note
+Exec=gapplication action io.github.costaindustries_source.Puntina new-note

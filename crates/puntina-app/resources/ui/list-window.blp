@@ -1,0 +1,213 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $PuntinaListWindow: Adw.ApplicationWindow {
+  title: "Puntina";
+  default-width: 420;
+  default-height: 560;
+  width-request: 300;
+  height-request: 300;
+
+  content: Adw.ToastOverlay toasts {
+    child: Adw.NavigationView navigation {
+      Adw.NavigationPage {
+        title: "Puntina";
+        tag: "notes";
+
+        child: Adw.ToolbarView {
+          [top]
+          Adw.HeaderBar {
+            [start]
+            Button {
+              icon-name: "list-add-symbolic";
+              action-name: "app.new-note";
+              tooltip-text: _("New Note");
+            }
+
+            [end]
+            MenuButton {
+              icon-name: "open-menu-symbolic";
+              tooltip-text: _("Main Menu");
+              menu-model: main_menu;
+              primary: true;
+            }
+
+            [end]
+            ToggleButton search_button {
+              icon-name: "system-search-symbolic";
+              tooltip-text: _("Search");
+              active: bind search_bar.search-mode-enabled bidirectional;
+            }
+          }
+
+          [top]
+          Adw.Banner extension_banner {}
+
+          [top]
+          SearchBar search_bar {
+            key-capture-widget: template;
+
+            child: SearchEntry search_entry {
+              hexpand: true;
+              placeholder-text: _("Search notes");
+            };
+          }
+
+          [bottom]
+          Button trash_button {
+            action-name: "navigation.push";
+            action-target: "'trash'";
+            visible: false;
+            margin-top: 6;
+            margin-bottom: 6;
+            margin-start: 6;
+            margin-end: 6;
+
+            styles [
+              "flat",
+            ]
+
+            child: Box {
+              spacing: 8;
+
+              Image {
+                icon-name: "user-trash-symbolic";
+              }
+
+              Label trash_label {
+                hexpand: true;
+                xalign: 0;
+              }
+
+              Image {
+                icon-name: "go-next-symbolic";
+              }
+            };
+          }
+
+          content: Stack pages {
+            StackPage {
+              name: "notes";
+
+              child: ScrolledWindow {
+                hscrollbar-policy: never;
+
+                child: ListView notes {
+                  single-click-activate: true;
+
+                  accessibility {
+                    label: _("Notes");
+                  }
+
+                  styles [
+                    "navigation-sidebar",
+                    "notes",
+                  ]
+                };
+              };
+            }
+
+            StackPage {
+              name: "empty";
+
+              child: Adw.StatusPage {
+                icon-name: "view-pin-symbolic";
+                title: _("No Notes Yet");
+                description: _("Notes you create stay on your screen");
+
+                child: Button {
+                  label: _("New Note");
+                  action-name: "app.new-note";
+                  halign: center;
+
+                  styles [
+                    "pill",
+                    "suggested-action",
+                  ]
+                };
+              };
+            }
+
+            StackPage {
+              name: "no-results";
+
+              child: Adw.StatusPage {
+                icon-name: "system-search-symbolic";
+                title: _("No Results Found");
+                description: _("Try a different search");
+              };
+            }
+          };
+        };
+      }
+
+      Adw.NavigationPage {
+        title: _("Trash");
+        tag: "trash";
+
+        child: Adw.ToolbarView {
+          [top]
+          Adw.HeaderBar {
+            [end]
+            Button {
+              label: _("Empty…");
+              action-name: "win.empty-trash";
+            }
+          }
+
+          [top]
+          Label trash_hint {
+            wrap: true;
+            justify: center;
+            margin-top: 6;
+            margin-bottom: 6;
+            margin-start: 12;
+            margin-end: 12;
+
+            styles [
+              "caption",
+              "dim-label",
+            ]
+          }
+
+          content: Stack trash_pages {
+            StackPage {
+              name: "trashed";
+
+              child: ScrolledWindow {
+                hscrollbar-policy: never;
+
+                child: ListView trashed {
+                  accessibility {
+                    label: _("Notes in the Trash");
+                  }
+
+                  styles [
+                    "navigation-sidebar",
+                    "trashed",
+                  ]
+                };
+              };
+            }
+
+            StackPage {
+              name: "empty";
+
+              child: Adw.StatusPage {
+                icon-name: "user-trash-symbolic";
+                title: _("The Trash Is Empty");
+              };
+            }
+          };
+        };
+      }
+    };
+  };
+}
+
+menu main_menu {
+  section {
+    item (_("Preferences"), "app.preferences")
+    item (_("About Puntina"), "app.about")
+  }
+}

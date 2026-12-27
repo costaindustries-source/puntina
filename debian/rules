@@ -1,0 +1,20 @@
+#!/usr/bin/make -f
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+# debhelper changes HOME, and Cargo would download everything again. The versions and
+# checksums of what it downloads are in Cargo.lock.
+export CARGO_HOME ?= $(HOME)/.cargo
+
+%:
+	dh $@ --buildsystem=meson
+
+execute_after_dh_auto_build:
+	build-aux/third-party-licenses.py >debian/third-party-licenses
+
+execute_after_dh_install:
+	install -D -m 644 debian/puntina.apparmor debian/puntina/etc/apparmor.d/puntina
+	dh_apparmor -ppuntina --profile-name=puntina
+
+override_dh_strip:
+	dh_strip --no-automatic-dbgsym

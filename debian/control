@@ -1,0 +1,46 @@
+Source: puntina
+Section: gnome
+Priority: optional
+Maintainer: costaindustries-source <242389435+costaindustries-source@users.noreply.github.com>
+Build-Depends: blueprint-compiler,
+               cargo (>= 1.93),
+               debhelper-compat (= 13),
+               desktop-file-utils,
+               dh-apparmor,
+               gettext,
+               libadwaita-1-dev (>= 1.8),
+               libgtk-4-dev (>= 4.20),
+               libsqlite3-dev,
+               meson,
+               python3:any,
+               rustc (>= 1.93),
+Standards-Version: 4.7.3
+Homepage: https://github.com/costaindustries-source/puntina
+Vcs-Browser: https://github.com/costaindustries-source/puntina
+Vcs-Git: https://github.com/costaindustries-source/puntina.git
+
+Package: puntina
+Architecture: any
+Depends: libgtk-4-1 (>= 4.20),
+         ${misc:Depends},
+         ${shlibs:Depends},
+Recommends: gnome-shell (<< 51~),
+            gnome-shell (>= 50~),
+            puntina-archive-keyring,
+Description: sticky notes that stay on the screen, for GNOME
+ Puntina keeps notes above the other windows, on every workspace, and puts them
+ back where you left them: after a restart, and on the right monitor.
+ .
+ A global shortcut creates a note from any application, and the search of GNOME
+ finds them. Notes are stored only on this computer.
+ .
+ The GNOME Shell extension that keeps notes in place is included. Without it, or
+ with a version of GNOME that it does not support, notes are ordinary windows.
+
+Package: puntina-archive-keyring
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends},
+Description: key that signs the APT archive of Puntina
+ APT uses this key to check that updates of Puntina are genuine. Having it in a
+ package means that it can be renewed with an ordinary update.

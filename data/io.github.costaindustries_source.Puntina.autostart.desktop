@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Puntina
+Comment=Bring back the notes left on screen
+Exec=puntina --at-login
+TryExec=puntina
+Icon=io.github.costaindustries_source.Puntina
+Terminal=false
+NoDisplay=true

@@ -1,0 +1,53 @@
+using Gtk 4.0;
+
+template $PuntinaNoteRow: Box {
+  spacing: 12;
+  margin-top: 8;
+  margin-bottom: 8;
+  margin-start: 6;
+  margin-end: 6;
+
+  Box dot {
+    valign: center;
+
+    styles [
+      "dot",
+    ]
+  }
+
+  Box {
+    orientation: vertical;
+    spacing: 2;
+    hexpand: true;
+    valign: center;
+
+    Label title {
+      xalign: 0;
+      ellipsize: end;
+
+      styles [
+        "heading",
+      ]
+    }
+
+    Label summary {
+      xalign: 0;
+      ellipsize: end;
+
+      styles [
+        "caption",
+        "dim-label",
+      ]
+    }
+  }
+
+  Button button {
+    valign: center;
+
+    styles [
+      "flat",
+      "circular",
+      "row-button",
+    ]
+  }
+}

@@ -1,0 +1,250 @@
+using Gtk 4.0;
+using Adw 1;
+
+// Before the template: the color buttons are added to a menu that must exist.
+menu note_menu {
+  section {
+    item {
+      custom: "colors";
+    }
+  }
+
+  section {
+    item (_("All Notes"), "app.show-list")
+    item (_("Preferences"), "app.preferences")
+  }
+
+  section {
+    item (_("Move to Trash"), "win.trash")
+  }
+}
+
+// Shown next to the pin when it cannot work.
+Popover pin_problem {
+  child: Box {
+    orientation: vertical;
+    spacing: 12;
+    margin-top: 6;
+    margin-bottom: 6;
+    margin-start: 6;
+    margin-end: 6;
+
+    Label pin_problem_text {
+      wrap: true;
+      max-width-chars: 28;
+      xalign: 0;
+    }
+
+    Button pin_problem_button {
+      halign: end;
+
+      accessibility {
+        described-by: pin_problem_text;
+      }
+
+      styles [
+        "suggested-action",
+      ]
+    }
+  };
+}
+
+template $PuntinaNoteWindow: Adw.ApplicationWindow {
+  width-request: 200;
+  height-request: 120;
+
+  styles [
+    "note",
+  ]
+
+  content: Stack pages {
+    transition-type: crossfade;
+
+    StackPage {
+      name: "note";
+
+      child: Box {
+        orientation: vertical;
+
+        styles [
+          "note-page",
+        ]
+
+        WindowHandle {
+          child: Box {
+            spacing: 2;
+
+            styles [
+              "controls",
+            ]
+
+            ToggleButton pin_button {
+              icon-name: "view-pin-symbolic";
+              action-name: "win.pinned";
+              focus-on-click: false;
+              tooltip-text: _("Keep Above Other Windows");
+
+              styles [
+                "flat",
+                "circular",
+              ]
+            }
+
+            Button {
+              icon-name: "list-add-symbolic";
+              action-name: "app.new-note";
+              focus-on-click: false;
+              tooltip-text: _("New Note");
+              hexpand: true;
+              halign: start;
+
+              styles [
+                "flat",
+                "circular",
+              ]
+            }
+
+            MenuButton menu_button {
+              focus-on-click: false;
+              icon-name: "open-menu-symbolic";
+              tooltip-text: _("Note Menu");
+              primary: true;
+
+              styles [
+                "flat",
+                "circular",
+              ]
+
+              popover: PopoverMenu {
+                menu-model: note_menu;
+
+                [colors]
+                Box {
+                  spacing: 6;
+                  margin-start: 6;
+                  margin-end: 6;
+                  margin-top: 6;
+                  margin-bottom: 6;
+
+                  ToggleButton {
+                    action-name: "win.color";
+                    action-target: "'yellow'";
+                    icon-name: "object-select-symbolic";
+                    tooltip-text: _("Yellow");
+                    styles ["color", "yellow"]
+                  }
+
+                  ToggleButton {
+                    action-name: "win.color";
+                    action-target: "'green'";
+                    icon-name: "object-select-symbolic";
+                    tooltip-text: _("Green");
+                    styles ["color", "green"]
+                  }
+
+                  ToggleButton {
+                    action-name: "win.color";
+                    action-target: "'blue'";
+                    icon-name: "object-select-symbolic";
+                    tooltip-text: _("Blue");
+                    styles ["color", "blue"]
+                  }
+
+                  ToggleButton {
+                    action-name: "win.color";
+                    action-target: "'pink'";
+                    icon-name: "object-select-symbolic";
+                    tooltip-text: _("Pink");
+                    styles ["color", "pink"]
+                  }
+
+                  ToggleButton {
+                    action-name: "win.color";
+                    action-target: "'purple'";
+                    icon-name: "object-select-symbolic";
+                    tooltip-text: _("Purple");
+                    styles ["color", "purple"]
+                  }
+
+                  ToggleButton {
+                    action-name: "win.color";
+                    action-target: "'gray'";
+                    icon-name: "object-select-symbolic";
+                    tooltip-text: _("Gray");
+                    styles ["color", "gray"]
+                  }
+                }
+              };
+            }
+
+            Button {
+              icon-name: "window-close-symbolic";
+              action-name: "window.close";
+              focus-on-click: false;
+              tooltip-text: _("Close (the Note Stays in the List)");
+
+              styles [
+                "flat",
+                "circular",
+              ]
+            }
+          };
+        }
+
+        Adw.Banner save_error {
+          title: _("This note could not be saved");
+          button-label: _("Try Again");
+        }
+
+        ScrolledWindow {
+          vexpand: true;
+          hscrollbar-policy: never;
+
+          child: TextView text_view {
+            wrap-mode: word_char;
+            left-margin: 14;
+            right-margin: 14;
+            bottom-margin: 14;
+
+            accessibility {
+              label: _("Text of the Note");
+            }
+          };
+        }
+      };
+    }
+
+    StackPage {
+      name: "trashed";
+
+      child: WindowHandle {
+        child: Box {
+          orientation: vertical;
+          spacing: 12;
+          valign: center;
+          margin-start: 12;
+          margin-end: 12;
+
+          Label {
+            label: _("Note moved to the trash");
+            wrap: true;
+            justify: center;
+
+            styles [
+              "heading",
+            ]
+          }
+
+          Button undo_button {
+            label: _("Undo");
+            halign: center;
+
+            styles [
+              "pill",
+            ]
+          }
+        };
+      };
+    }
+  };
+}

@@ -1,0 +1,319 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the puntina package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: puntina\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 20:41+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: crates/puntina-app/resources/ui/list-window.blp:24
+#: crates/puntina-app/resources/ui/list-window.blp:119
+#: crates/puntina-app/resources/ui/note-window.blp:97
+#: data/io.github.costaindustries_source.Puntina.desktop.in:16
+msgid "New Note"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/list-window.blp:30
+msgid "Main Menu"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/list-window.blp:38
+msgid "Search"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/list-window.blp:52
+msgid "Search notes"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/list-window.blp:99
+msgid "Notes"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/list-window.blp:115
+msgid "No Notes Yet"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/list-window.blp:116
+msgid "Notes you create stay on your screen"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/list-window.blp:136
+msgid "No Results Found"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/list-window.blp:137
+msgid "Try a different search"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/list-window.blp:145
+#: crates/puntina-app/resources/ui/preferences-dialog.blp:53
+msgid "Trash"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/list-window.blp:153
+msgid "Empty…"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/list-window.blp:182
+msgid "Notes in the Trash"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/list-window.blp:198
+msgid "The Trash Is Empty"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/list-window.blp:210
+#: crates/puntina-app/resources/ui/note-window.blp:14
+msgid "Preferences"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/list-window.blp:211
+msgid "About Puntina"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/note-window.blp:13
+msgid "All Notes"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/note-window.blp:18
+#: crates/puntina-app/src/list_window.rs:101
+msgid "Move to Trash"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/note-window.blp:85
+#: crates/puntina-app/resources/ui/preferences-dialog.blp:27
+msgid "Keep Above Other Windows"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/note-window.blp:110
+msgid "Note Menu"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/note-window.blp:133
+#: crates/puntina-app/resources/ui/preferences-dialog.blp:16
+msgid "Yellow"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/note-window.blp:141
+#: crates/puntina-app/resources/ui/preferences-dialog.blp:17
+msgid "Green"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/note-window.blp:149
+#: crates/puntina-app/resources/ui/preferences-dialog.blp:18
+msgid "Blue"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/note-window.blp:157
+#: crates/puntina-app/resources/ui/preferences-dialog.blp:19
+msgid "Pink"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/note-window.blp:165
+#: crates/puntina-app/resources/ui/preferences-dialog.blp:20
+msgid "Purple"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/note-window.blp:173
+#: crates/puntina-app/resources/ui/preferences-dialog.blp:21
+msgid "Gray"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/note-window.blp:184
+msgid "Close (the Note Stays in the List)"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/note-window.blp:195
+msgid "This note could not be saved"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/note-window.blp:196
+msgid "Try Again"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/note-window.blp:210
+msgid "Text of the Note"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/note-window.blp:229
+#: crates/puntina-app/src/list_window.rs:309
+msgid "Note moved to the trash"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/note-window.blp:239
+#: crates/puntina-app/src/list_window.rs:310
+msgid "Undo"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/preferences-dialog.blp:9
+msgid "New Notes"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/preferences-dialog.blp:12
+msgid "Color"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/preferences-dialog.blp:31
+msgid "Shortcut"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/preferences-dialog.blp:32
+msgid "Creates a note from any application"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/preferences-dialog.blp:38
+msgid "None"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/preferences-dialog.blp:44
+msgid "Login"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/preferences-dialog.blp:47
+msgid "Show Notes at Login"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/preferences-dialog.blp:48
+msgid "Brings back the notes that were on screen"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/preferences-dialog.blp:56
+msgid "Days Before Deleting Forever"
+msgstr ""
+
+#: crates/puntina-app/resources/ui/preferences-dialog.blp:57
+msgid "Zero keeps notes until you empty the trash"
+msgstr ""
+
+#: crates/puntina-app/src/application.rs:120
+msgid "Puntina cannot open your notes"
+msgstr ""
+
+#: crates/puntina-app/src/application.rs:218
+msgid "The note could not be created"
+msgstr ""
+
+#: crates/puntina-app/src/application.rs:239
+msgid "The note could not be opened"
+msgstr ""
+
+#: crates/puntina-app/src/application.rs:252
+msgid "The note could not be moved to the trash"
+msgstr ""
+
+#: crates/puntina-app/src/application.rs:263
+msgid "The note could not be restored"
+msgstr ""
+
+#: crates/puntina-app/src/application.rs:280
+msgid "Puntina cannot read your notes"
+msgstr ""
+
+#: crates/puntina-app/src/application.rs:408
+msgid "They were saved by a newer version of Puntina. Update it and try again."
+msgstr ""
+
+#: crates/puntina-app/src/application.rs:413
+msgid "Close"
+msgstr ""
+
+#: crates/puntina-app/src/extension.rs:54
+msgid "The GNOME extension that keeps notes above other windows is off"
+msgstr ""
+
+#: crates/puntina-app/src/extension.rs:55
+msgid "Turn On"
+msgstr ""
+
+#: crates/puntina-app/src/extension.rs:58
+msgid "Log out and log in again to keep notes above other windows"
+msgstr ""
+
+#: crates/puntina-app/src/extension.rs:61
+msgid "The Puntina extension does not work with this version of GNOME"
+msgstr ""
+
+#: crates/puntina-app/src/list_window.rs:106
+msgid "Restore"
+msgstr ""
+
+#: crates/puntina-app/src/list_window.rs:270
+#, c-format
+msgid "Trash (%d)"
+msgstr ""
+
+#: crates/puntina-app/src/list_window.rs:292
+msgid "Notes stay here until you empty the trash"
+msgstr ""
+
+#: crates/puntina-app/src/list_window.rs:295
+#, c-format
+msgid "Notes are deleted forever after %d day"
+msgid_plural "Notes are deleted forever after %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/puntina-app/src/list_window.rs:317
+msgid "Empty the Trash?"
+msgstr ""
+
+#: crates/puntina-app/src/list_window.rs:318
+msgid "The notes in the trash will be deleted forever."
+msgstr ""
+
+#: crates/puntina-app/src/list_window.rs:320
+#: crates/puntina-app/src/shortcut_dialog.rs:19
+msgid "Cancel"
+msgstr ""
+
+#: crates/puntina-app/src/list_window.rs:320
+msgid "Empty"
+msgstr ""
+
+#: crates/puntina-app/src/list_window.rs:332
+msgid "The trash could not be emptied"
+msgstr ""
+
+#: crates/puntina-app/src/list_window.rs:357
+#: crates/puntina-app/src/note_row.rs:67
+#: crates/puntina-app/src/note_window.rs:323
+msgid "Empty Note"
+msgstr ""
+
+#: crates/puntina-app/src/shortcut_dialog.rs:14
+msgid "New Shortcut"
+msgstr ""
+
+#: crates/puntina-app/src/shortcut_dialog.rs:16
+msgid ""
+"Press the keys together, including Ctrl, Alt or Super. Backspace turns it "
+"off."
+msgstr ""
+
+#: data/io.github.costaindustries_source.Puntina.desktop.in:3
+msgid "Puntina"
+msgstr ""
+
+#: data/io.github.costaindustries_source.Puntina.desktop.in:4
+msgid "Sticky Notes"
+msgstr ""
+
+#: data/io.github.costaindustries_source.Puntina.desktop.in:5
+msgid "Keep notes on your screen"
+msgstr ""
+
+#: data/io.github.costaindustries_source.Puntina.desktop.in:10
+msgid "note;notes;sticky;memo;reminder;"
+msgstr ""

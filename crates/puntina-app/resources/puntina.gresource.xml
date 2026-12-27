@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/io/github/costaindustries_source/Puntina">
+    <file>style.css</file>
+    <file preprocess="xml-stripblanks">ui/list-window.ui</file>
+    <file preprocess="xml-stripblanks">ui/note-row.ui</file>
+    <file preprocess="xml-stripblanks">ui/note-window.ui</file>
+    <file preprocess="xml-stripblanks">ui/preferences-dialog.ui</file>
+  </gresource>
+</gresources>

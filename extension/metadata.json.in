@@ -1,0 +1,8 @@
+{
+  "uuid": "@UUID@",
+  "name": "Puntina",
+  "description": "Keeps the notes of Puntina above other windows and where you left them, on every monitor. It also listens for the shortcut that creates a note. It needs the Puntina application.",
+  "shell-version": ["50"],
+  "url": "https://github.com/costaindustries-source/puntina",
+  "version-name": "@VERSION@"
+}

@@ -1,0 +1,11 @@
+crates/puntina-app/resources/ui/list-window.blp
+crates/puntina-app/resources/ui/note-row.blp
+crates/puntina-app/resources/ui/note-window.blp
+crates/puntina-app/resources/ui/preferences-dialog.blp
+crates/puntina-app/src/application.rs
+crates/puntina-app/src/extension.rs
+crates/puntina-app/src/list_window.rs
+crates/puntina-app/src/note_row.rs
+crates/puntina-app/src/note_window.rs
+crates/puntina-app/src/shortcut_dialog.rs
+data/io.github.costaindustries_source.Puntina.desktop.in

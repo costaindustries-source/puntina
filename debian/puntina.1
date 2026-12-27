@@ -1,0 +1,27 @@
+.\" SPDX-License-Identifier: GPL-3.0-or-later
+.TH PUNTINA 1 "2026-12-27" "Puntina" "User Commands"
+.SH NAME
+puntina \- sticky notes that stay on the screen, for GNOME
+.SH SYNOPSIS
+.B puntina
+.RB [ \-\-at\-login ]
+.SH DESCRIPTION
+Shows the list of all notes, and the notes that were on the screen the last time.
+Only one instance runs at a time: running it again brings the list back.
+.SH OPTIONS
+.TP
+.B \-\-at\-login
+Shows only the notes, without the list. Does nothing if the preference
+.B Show Notes at Login
+is off, or if there is no note to show.
+.SH FILES
+.TP
+.I ~/.local/share/puntina/notes.db
+The notes, in an SQLite database readable only by its owner.
+.TP
+.I /etc/apparmor.d/local/puntina
+Changes to the security profile for this computer.
+.SH BUGS
+Report them at
+.UR https://github.com/costaindustries-source/puntina/issues
+.UE .

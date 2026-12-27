@@ -1,0 +1,68 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $PuntinaPreferencesDialog: Adw.PreferencesDialog {
+  content-width: 460;
+
+  Adw.PreferencesPage {
+    Adw.PreferencesGroup {
+      title: _("New Notes");
+
+      Adw.ComboRow color {
+        title: _("Color");
+
+        model: StringList {
+          strings [
+            _("Yellow"),
+            _("Green"),
+            _("Blue"),
+            _("Pink"),
+            _("Purple"),
+            _("Gray"),
+          ]
+        };
+      }
+
+      Adw.SwitchRow pinned {
+        title: _("Keep Above Other Windows");
+      }
+
+      Adw.ActionRow shortcut {
+        title: _("Shortcut");
+        subtitle: _("Creates a note from any application");
+        activatable: true;
+
+        [suffix]
+        Adw.ShortcutLabel shortcut_label {
+          valign: center;
+          disabled-text: _("None");
+        }
+      }
+    }
+
+    Adw.PreferencesGroup {
+      title: _("Login");
+
+      Adw.SwitchRow start_at_login {
+        title: _("Show Notes at Login");
+        subtitle: _("Brings back the notes that were on screen");
+      }
+    }
+
+    Adw.PreferencesGroup {
+      title: _("Trash");
+
+      Adw.SpinRow trash_days {
+        title: _("Days Before Deleting Forever");
+        subtitle: _("Zero keeps notes until you empty the trash");
+
+        adjustment: Adjustment {
+          lower: 0;
+          upper: 365;
+          step-increment: 1;
+          page-increment: 10;
+        };
+      }
+    }
+  }
+}
